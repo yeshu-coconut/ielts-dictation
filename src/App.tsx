@@ -1,20 +1,22 @@
 import { useState } from 'react'
-import { BookMarked, ChartColumn, Library, Settings } from 'lucide-react'
+import { BookMarked, BookOpen, ChartColumn, Library, Settings } from 'lucide-react'
 import { StudyProvider, useStudy } from './context/StudyContext.tsx'
 import { LibraryView } from './components/LibraryView.tsx'
 import { MistakesView } from './components/MistakesView.tsx'
 import { PracticeView } from './components/PracticeView.tsx'
 import { ProgressView } from './components/ProgressView.tsx'
+import { ReadingView } from './components/ReadingView.tsx'
 import { SettingsDialog } from './components/SettingsDialog.tsx'
 import type { PracticeRequest } from './types.ts'
 import { cn } from './lib/utils.ts'
 
-type Tab = 'library' | 'mistakes' | 'progress'
+type Tab = 'library' | 'mistakes' | 'reading' | 'progress'
 type View = Tab | 'practice'
 
 const nav = [
   { id: 'library' as const, label: '词库', icon: Library },
   { id: 'mistakes' as const, label: '错词', icon: BookMarked },
+  { id: 'reading' as const, label: '一起读', icon: BookOpen },
   { id: 'progress' as const, label: '进度', icon: ChartColumn },
 ]
 
@@ -92,6 +94,7 @@ function Shell() {
         {view === 'practice' && practice ? <PracticeView request={practice} onExit={() => setView(origin)} /> : null}
         {view === 'library' ? <LibraryView onStart={openPractice} /> : null}
         {view === 'mistakes' ? <MistakesView onStart={openPractice} /> : null}
+        {view === 'reading' ? <ReadingView /> : null}
         {view === 'progress' ? <ProgressView /> : null}
       </main>
 

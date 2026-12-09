@@ -33,6 +33,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,mp3,webmanifest,woff2}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: `${base}index.html`.replace(/\/{2,}/g, '/'),
+        navigateFallbackDenylist: [/^\/api\//],
       },
     }),
   ],

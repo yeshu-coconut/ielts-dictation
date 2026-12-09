@@ -1,6 +1,6 @@
 # 雅思听力听写
 
-静态网页，用来按小组听写雅思听力词汇。界面是简体中文。没有后端，构建结果可以放到 GitHub Pages 或任何静态空间。
+静态网页，用来按小组听写雅思听力词汇。界面是简体中文。听写部分没有后端，构建结果可以放到 GitHub Pages 或任何静态空间；「一起读」需要 Vercel 上的两个接口（见下文）。
 
 发音在构建时用英式神经语音生成，mp3 跟网站放在一起。练习时读的是本地文件，并预加载后面几个词。Service Worker 会在第一次打开后缓存页面和全部发音，之后断网也能听。
 
@@ -24,6 +24,17 @@
 5. 进度页有每节正确率、完成的组数、今日目标。进度可以导出、导入 JSON，存在这台浏览器的 localStorage。
 
 手机上用底部导航。输入框关闭了自动纠错，避免浏览器改你的拼写。
+
+## 一起读（和 Claude 同步阅读）
+
+底部导航的「一起读」：贴一篇雅思文章，点段落表示读到哪，选中生词后点「标记选中的词」。输入同步密码后，Claude 可以通过 MCP 连接器看到这一页，并把笔记写回段落下面。
+
+这部分需要 Vercel 上的后端（`api/` 目录），GitHub Pages 上的页面会跨站调用 Vercel 的接口：
+
+- `api/reading.ts`：页面读写阅读状态，用请求头 `x-reading-key` 校验。
+- `api/mcp.ts`：MCP 服务（Streamable HTTP），工具 `get_reading` 和 `add_reading_note`。在 Claude 的自定义连接器里填 `https://ielts-dictation.vercel.app/api/mcp?key=<READING_KEY>`。
+
+Vercel 环境变量：`READING_KEY`（同步密码），以及 Upstash Redis 自动注入的 `KV_REST_API_URL`、`KV_REST_API_TOKEN`。
 
 ## 本地运行
 
